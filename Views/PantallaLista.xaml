@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:PM2Examen.Converters"
+             x:Class="PM2Examen.Views.PantallaLista"
+             Title="Lista de Sitios">
+    <ContentPage.Resources>
+        <converters:Base64ToImageConverter x:Key="base64ToImage"/>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="*,Auto" Padding="15">
+
+        <CollectionView x:Name="listaSitios" Grid.Row="0"
+                         SelectionMode="Single"
+                         SelectionChanged="OnSitioSeleccionado">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10">
+                        <VerticalStackLayout Spacing="5">
+                            <Image Source="{Binding ImagenBase64, Converter={StaticResource base64ToImage}}"
+                                   HeightRequest="120" Aspect="AspectFill"/>
+                            <Label Text="{Binding Descripcion}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding Latitud, StringFormat='Lat: {0}'}" FontSize="12"/>
+                            <Label Text="{Binding Longitud, StringFormat='Lon: {0}'}" FontSize="12"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" HorizontalOptions="Center" Margin="0,10">
+            <Button Text="Eliminar Sitio" Clicked="OnEliminarClicked"/>
+            <Button Text="Ver Mapa" Clicked="OnVerMapaClicked"/>
+        </HorizontalStackLayout>
+
+    </Grid>
+</ContentPage>
